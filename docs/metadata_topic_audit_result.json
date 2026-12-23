@@ -1,0 +1,29 @@
+{
+  "explicit_fact_rows": 2513,
+  "v1_classified": 2090,
+  "v2_classified": 2503,
+  "v1_unclassified": 423,
+  "v2_unclassified": 10,
+  "v1_unclassified_pct": 16.8325,
+  "v2_unclassified_pct": 0.3979,
+  "newly_classified": 413,
+  "lost_classification": 0,
+  "multi_topic_rows": 535,
+  "unclassified_fields": {
+    "retention_period": 9,
+    "ai_service_duration": 1
+  },
+  "topic_assignments": {
+    "notice": 212,
+    "method": 269,
+    "schedule": 313,
+    "housing": 246,
+    "eligibility": 982,
+    "rent": 209,
+    "contract": 259,
+    "documents": 376,
+    "caution": 168,
+    "privacy": 135
+  },
+  "warning": "Classification coverage, not extraction or answer accuracy. No operational database mutation."
+}

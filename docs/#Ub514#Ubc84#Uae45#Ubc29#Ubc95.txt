@@ -1,0 +1,21 @@
+Mac 예시. Windows에서는 python3.12를 py -3.12로 변경한다.
+질문 분류만 확인
+python3.12 start.py debug 10 --region 서울특별시 --question "신청 서류"
+
+기존 데이터 확인
+Drive에서 백업이 끝난 notice_registry.sqlite3를 PC에 복사한다. 원본과 분리하고 Git 밖에 둔다.
+.env의 DEBUG_DB_PATH에 복사본의 절대 경로를 지정한다. 또는 --db "파일 경로"를 추가한다.
+python3.12 start.py verify "/실제/경로/notice_registry.sqlite3"
+python3.12 start.py debug 8
+python3.12 start.py debug 2
+python3.12 start.py debug 6 --pid 21672
+python3.12 start.py debug 7 --pid 21672 --page 1
+python3.12 start.py debug 11 --region 서울특별시 --question "현재 모집 중인 공고"
+21672는 예시다. 2번에서 확인한 ID로 바꾼다. 기본은 가장 최근 실행이다. 다른 실행은 --run 실행ID를 추가한다.
+
+2 API 원본, 4 파싱, 5 공급조건, 6 API와 PDF 연결 사유, 7 청킹, 8 DB 요약, 10 질문 분류, 11 지역 필터.
+6과 7은 현재 문서를 공고 단위로 재현한다. 여러 파서 버전은 제외하고 정정 묶음이나 Gemini 재검토는 실행하지 않는다.
+1 마이홈, 3 LH 문서 검사, 9 색인 조회, 12 검색, 13 Qwen은 외부에 연결한다.
+3번에서 브라우저가 필요하면 python3.12 start.py browser 로 Chromium을 한 번 설치한다.
+진단 중 오류는 파일명과 행, 함수 순으로 확인한다. 인자와 인증 토큰은 공유하지 않는다.
+실제 수집 API 호출은 05_qwen_colab/notice_cloud.py의 Cloud.run에서 실행된다. Colab 출력과 화면의 진행 단계를 확인한다.

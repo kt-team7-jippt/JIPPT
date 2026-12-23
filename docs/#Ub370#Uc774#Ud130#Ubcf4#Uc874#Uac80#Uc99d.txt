@@ -1,0 +1,11 @@
+PublicRentalRAG.zip의 현재 SQLite 파일을 복사해 검사했다. 원본 ZIP과 실제 Drive에는 쓰지 않았다.
+SQLite integrity_check 정상. 초기화와 조회 전후 다음 9개 테이블의 전체 행 해시가 동일했다.
+parsed_page 1435, document 55, notice 130, pdf_fact 1065, pdf_option 14,
+canonical_offer 210, notice_document 59, api_row 412, correction_relation 15.
+임시 폴더로 DriveStorage 복원, 백업, 재열기를 실행했다. 직전 백업의 파일 해시와 9개 테이블의 데이터가 보존됐다.
+성공 기록 482건, 실패 기록 953건. 전체 페이지를 불러올 수 있는 문서 12개, 해당 페이지 325건.
+실패 기록은 기존 DB에 존재하며 이번 작업에서 재파싱하지 않았다.
+성공 기록 482건 각각을 Easy와 수정본에서 청킹했다. 청크 15062개, ID·본문·메타데이터·순서 포함 SHA-256 동일.
+4d3fafb6dd29bcd632d6ce16c3ad98b342d156f572153b2930cff55c2b9aa8e1
+파서 지문 동일. 위 청크 수는 개별 페이지 재현 결과이며 실제 공개된 Chroma 색인 개수와 다를 수 있다.
+기존 Chroma 파일은 변경하지 않았다. 실제 Drive 동기화 및 GPU 검색 품질을 보증하는 검사는 아니다.

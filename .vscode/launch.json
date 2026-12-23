@@ -1,0 +1,72 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "1. 전국 공공임대 공고 사이트 열기",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/start.py",
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/config/env.template",
+      "console": "integratedTerminal",
+      "subProcess": true,
+      "justMyCode": true
+    },
+    {
+      "name": "2. 기능별 디버깅",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/start.py",
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/config/env.template",
+      "console": "integratedTerminal",
+      "subProcess": true,
+      "justMyCode": true,
+      "args": [
+        "debug"
+      ]
+    },
+    {
+      "name": "3. 오프라인 테스트",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/start.py",
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/config/env.template",
+      "console": "integratedTerminal",
+      "subProcess": true,
+      "justMyCode": true,
+      "args": [
+        "test"
+      ]
+    },
+    {
+      "name": "4. Colab 노트북 갱신",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/start.py",
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/config/env.template",
+      "console": "integratedTerminal",
+      "subProcess": true,
+      "justMyCode": true,
+      "args": [
+        "sync"
+      ]
+    },
+    {
+      "name": "5. 배포 파일 확인",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/start.py",
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/config/env.template",
+      "console": "integratedTerminal",
+      "subProcess": true,
+      "justMyCode": true,
+      "args": [
+        "check"
+      ]
+    }
+  ]
+}

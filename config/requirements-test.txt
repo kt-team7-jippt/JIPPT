@@ -1,0 +1,5 @@
+-r requirements-lite.txt
+playwright>=1.48,<2
+chromadb==1.5.9
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1

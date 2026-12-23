@@ -1,0 +1,24 @@
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.streamlit/secrets.toml
+.notice_app_settings.json
+run_output/
+runout/
+chroma/
+pdf_test/
+*.sqlite3*
+*.db
+.DS_Store
+__MACOSX/
+.ipynb_checkpoints/
+
+# 비공개 설정과 공고 비교 결과는 공유하지 않습니다.
+api_canonical_review_*.json
+api_canonical_review_*.csv
+
+# Local chat history
+.jippt/

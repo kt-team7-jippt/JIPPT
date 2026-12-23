@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><title>공고 지역 선택 지도</title>
+<style>
+html,body{margin:0;overflow:hidden;background:#d9edf9;font-family:Arial,sans-serif}
+svg{width:100%;height:490px;display:block}
+path{fill:#86c9d6;stroke:white;stroke-width:1;stroke-linejoin:round;cursor:pointer;outline:none}
+path:hover,path:focus-visible{fill:#3da6b5;stroke:#075b6c;stroke-width:2}
+path.selected{fill:#007d89}
+#hint{position:absolute;pointer-events:none;background:white;color:#203c47;border-radius:6px;padding:7px 11px;box-shadow:0 2px 7px #0002;display:none;font-size:14px}
+</style>
+<svg id="map" viewBox="0 0 600 490" role="group" aria-label="대한민국 공고 검색 지역"></svg><div id="hint" role="status"></div>
+<script>
+const ns="http://www.w3.org/2000/svg", map=document.getElementById("map"), hint=document.getElementById("hint");
+let selected="",seq=0,signature="";
+function send(type,data={}){window.parent.postMessage({isStreamlitMessage:true,type,...data},"*");}
+function select(code){
+ selected=code; paint();
+ send("streamlit:setComponentValue",{value:{code,event_id:Date.now()+"-"+(++seq)+"-"+Math.random().toString(36).slice(2)},dataType:"json"});
+}
+function paint(){for(const path of map.children){path.classList.toggle("selected",path.dataset.code===selected);path.setAttribute("aria-pressed",String(path.dataset.code===selected));}}
+window.addEventListener("message",e=>{
+ if(e.source!==window.parent || e.data.type!=="streamlit:render")return;
+ const args=e.data.args||{}, features=args.features||[];
+ selected=args.selected||"";
+ const next=JSON.stringify(features);
+ if(next!==signature){
+  signature=next;map.replaceChildren();
+  for(const f of features){
+   const p=document.createElementNS(ns,"path");
+   p.setAttribute("d",f.path);p.setAttribute("fill-rule","evenodd");p.setAttribute("tabindex","0");p.setAttribute("role","button");p.setAttribute("aria-label",f.name);p.dataset.code=f.code;
+   p.addEventListener("click",()=>select(f.code));
+   p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(f.code)}});
+   p.addEventListener("pointermove",e=>{hint.textContent=f.name;hint.style.display="block";hint.style.left=Math.min(e.clientX+10,innerWidth-145)+"px";hint.style.top=Math.min(e.clientY+10,455)+"px"});
+   p.addEventListener("pointerleave",()=>hint.style.display="none");
+   map.appendChild(p);
+  }
+ }
+ paint();send("streamlit:setFrameHeight",{height:490});
+});
+send("streamlit:componentReady",{apiVersion:1});send("streamlit:setFrameHeight",{height:490});
+</script></html>
