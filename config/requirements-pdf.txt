@@ -1,2 +1,0 @@
-requests>=2.32,<3
-PyMuPDF==1.28.2
